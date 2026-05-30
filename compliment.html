@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>You're So Special</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fce4ec, #f3e5f5, #e8eaf6);
+      background-size: 400% 400%;
+      animation: bgShift 8s ease infinite;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Lato', sans-serif;
+      padding: 2rem;
+    }
+
+    @keyframes bgShift {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .card {
+      background: rgba(255,255,255,0.75);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 3rem 2.5rem;
+      max-width: 580px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 8px 40px rgba(180,100,180,0.12);
+    }
+
+    .title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: #7b3f8a;
+      margin-bottom: 0.4rem;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #b08abf;
+      margin-bottom: 2rem;
+      letter-spacing: 0.05em;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      color: #9e6aad;
+      margin-bottom: 0.5rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 0.85rem 1.2rem;
+      border: 2px solid #e1bee7;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: 'Lato', sans-serif;
+      color: #4a2060;
+      background: rgba(255,255,255,0.9);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus { border-color: #ce93d8; }
+
+    .btn {
+      margin-top: 1.2rem;
+      width: 100%;
+      padding: 0.9rem;
+      background: linear-gradient(135deg, #ba68c8, #9c27b0);
+      color: white;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: 'Lato', sans-serif;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, opacity 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(156,39,176,0.3);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: default;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .compliment-box {
+      margin-top: 2rem;
+      padding: 1.6rem;
+      background: rgba(243,229,245,0.6);
+      border-radius: 16px;
+      border-left: 4px solid #ce93d8;
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .compliment-text {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.3rem;
+      color: #4a2060;
+      line-height: 1.6;
+    }
+
+    .compliment-credit {
+      margin-top: 0.8rem;
+      font-size: 0.8rem;
+      color: #b08abf;
+      letter-spacing: 0.05em;
+    }
+
+    .copy-btn {
+      margin-top: 1rem;
+      width: auto;
+      padding: 0.5rem 1.2rem;
+      background: transparent;
+      color: #9c27b0;
+      border: 2px solid #ce93d8;
+      font-size: 0.85rem;
+      border-radius: 8px;
+    }
+
+    .copy-btn:hover {
+      background: rgba(206,147,216,0.15);
+      transform: none;
+      box-shadow: none;
+    }
+
+    .loading-dots span {
+      display: inline-block;
+      animation: blink 1.2s infinite;
+      font-size: 1.5rem;
+      color: #ce93d8;
+    }
+    .loading-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .loading-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes blink {
+      0%, 80%, 100% { opacity: 0.2; }
+      40%            { opacity: 1; }
+    }
+
+    .counter {
+      margin-top: 1.5rem;
+      font-size: 0.78rem;
+      color: #c9a8d6;
+      letter-spacing: 0.06em;
+    }
+
+    .error-msg {
+      color: #c2185b;
+      font-size: 0.85rem;
+      margin-top: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <div class="title">You're So Special ✨</div>
+  <div class="subtitle">A compliment generator, just for you.</div>
+
+  <label for="nameInput">Tell us about yourself</label>
+  <input type="text" id="nameInput" placeholder='e.g. "Bhavana", "a tired student", "I think I'm funny"' maxlength="120" />
+
+  <button class="btn" id="mainBtn" onclick="generateCompliment()">Compliment Me</button>
+  <div class="error-msg" id="errorMsg"></div>
+
+  <div class="compliment-box" id="complimentBox">
+    <div class="compliment-text" id="complimentText"></div>
+    <div class="compliment-credit">— Your biggest fan, probably</div>
+    <button class="btn copy-btn" onclick="copyCompliment()">Copy this gem</button>
+  </div>
+
+  <div class="counter" id="counter"></div>
+</div>
+
+<script>
+  let count = 0;
+
+  async function generateCompliment() {
+    const input = document.getElementById('nameInput').value;
+    const btn = document.getElementById('mainBtn');
+    const box = document.getElementById('complimentBox');
+    const textEl = document.getElementById('complimentText');
+    const errorEl = document.getElementById('errorMsg');
+    const counter = document.getElementById('counter');
+
+    errorEl.textContent = '';
+    btn.disabled = true;
+    btn.textContent = 'Thinking of something nice...';
+
+    box.style.display = 'block';
+    box.style.animation = 'none';
+    textEl.innerHTML = '<div class="loading-dots"><span>●</span><span>●</span><span>●</span></div>';
+    document.querySelector('.compliment-credit').style.display = 'none';
+    document.querySelector('.copy-btn').style.display = 'none';
+
+    try {
+      const res = await fetch('/compliment', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ input }),
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) throw new Error(data.error || 'Something went wrong.');
+
+      count++;
+      void box.offsetWidth;
+      box.style.animation = 'fadeIn 0.4s ease';
+      textEl.textContent = `"${data.compliment}"`;
+      document.querySelector('.compliment-credit').style.display = 'block';
+      document.querySelector('.copy-btn').style.display = 'inline-block';
+
+      counter.textContent = count === 1
+        ? '1 compliment received. You clearly needed that.'
+        : `${count} compliments received. Still collecting them, I see.`;
+
+    } catch (err) {
+      box.style.display = 'none';
+      errorEl.textContent = err.message;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Compliment Me';
+    }
+  }
+
+  function copyCompliment() {
+    const text = document.getElementById('complimentText').textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.querySelector('.copy-btn');
+      btn.textContent = 'Copied! Share it. Go on.';
+      setTimeout(() => btn.textContent = 'Copy this gem', 2000);
+    });
+  }
+
+  document.getElementById('nameInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') generateCompliment();
+  });
+</script>
+
+</body>
+</html>
